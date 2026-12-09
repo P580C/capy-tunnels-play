@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFFBEF" />
+    <link rel="icon" type="image/png" href="icon-512.png" />
+    <!-- Home screen (iOS): the capybara icon, opens full screen. -->
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Capy Tunnels" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Capy Tunnels</title>
+    <style>
+      html, body { margin: 0; padding: 0; height: 100%; background: #FDF8EC; overflow: hidden; touch-action: none; }
+      #game { position: fixed; inset: 0; }
+      #game canvas { display: block; }
+      /* The loading screen: shown before the game's script has even arrived,
+         taken away by main.ts once the first scene has drawn. Colours are
+         palette.ts's cream, topsoil and dirt. Only transforms and opacity
+         animate, so it keeps moving while the game builds its textures. */
+      #loading {
+        position: fixed; inset: 0; z-index: 100; background: #FFFBEF;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+        font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif; color: #5B3B2C;
+        transition: opacity 0.4s ease;
+      }
+      #loading.done { opacity: 0; pointer-events: none; }
+      #loading .capy { width: 112px; height: 112px; border-radius: 26px; animation: capy-hop 1.1s ease-in-out infinite; transform-origin: 50% 100%; }
+      #loading .shadow { width: 76px; height: 12px; margin-top: -8px; border-radius: 50%; background: #CCA97C; opacity: 0.55; animation: capy-shadow 1.1s ease-in-out infinite; }
+      #loading .title { font-weight: 700; font-size: 24px; margin-top: 6px; }
+      #loading .msg { font-weight: 600; font-size: 15px; opacity: 0.7; }
+      #loading .dots span { display: inline-block; animation: capy-dot 1.2s ease-in-out infinite; }
+      #loading .dots span:nth-child(2) { animation-delay: 0.15s; }
+      #loading .dots span:nth-child(3) { animation-delay: 0.3s; }
+      @keyframes capy-hop {
+        0%, 100% { transform: translateY(0) scale(1.04, 0.96); }
+        15% { transform: translateY(0) scale(1, 1); }
+        50% { transform: translateY(-22px) scale(0.98, 1.02); }
+        85% { transform: translateY(0) scale(1, 1); }
+      }
+      @keyframes capy-shadow { 0%, 100% { transform: scale(1); opacity: 0.55; } 50% { transform: scale(0.7); opacity: 0.3; } }
+      @keyframes capy-dot { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-4px); } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-WUpCawCo.js"></script>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="loading">
+      <img class="capy" src="apple-touch-icon.png" alt="" />
+      <div class="shadow"></div>
+      <div class="title">Capy Tunnels</div>
+      <div class="msg">Digging tunnels<span class="dots"><span>.</span><span>.</span><span>.</span></span></div>
+    </div>
+  </body>
+</html>
